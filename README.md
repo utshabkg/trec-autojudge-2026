@@ -165,29 +165,28 @@ leave-one-team-out weight or of per-team voting. Their effect on the ranking is 
 The organizers scored each judge against the official truth of its host track. On rag26
 that truth is a rating fitted from human preferences between pairs of responses (41
 systems). On ragtime26 it is an F1 score from a mostly human assessment (27 systems).
-Each value is `tauap_b`, with each run at its best measure and model. The number in
-brackets is the informal rank among all run tags, 90 on rag26 and 88 on ragtime26.
+Each value is `tauap_b`, a rank correlation that gives the top of the ranking more weight.
+Each run counts at its best measure and model.
 
 | Run | rag26 | ragtime26 |
 |---|---|---|
-| `grave-node`, NuggetRecall code run by the organizers | 0.574 (13) | -0.095 (66) |
-| `rank-dioptre`, NuggetRecall code run by the organizers | 0.541 (27) | -0.125 (71) |
-| `nuggetrecall-best`, NuggetRecall with Qwen3-30B | 0.509 (38) | -0.248 (82) |
-| `corroborate-best` and `lead-racer`, Corroborate | 0.171 (77) | 0.330 (24) |
-| Field median | 0.49 | 0.12 |
+| `grave-node`, NuggetRecall code run by the organizers | 0.574 | -0.095 |
+| `rank-dioptre`, NuggetRecall code run by the organizers | 0.541 | -0.125 |
+| `nuggetrecall-best`, NuggetRecall with Qwen3-30B | 0.509 | -0.248 |
+| `corroborate-best` and `lead-racer`, Corroborate | 0.171 | 0.330 |
 
 NuggetRecall did well on the short answers of rag26 and turned negative on the long reports
 of ragtime26. Corroborate did the opposite. Our pilots had predicted this split in direction.
 The best `grave-node` score on rag26 used Qwen3.8-27B. Our TREC notebook paper gives the full
-tables, including the other truths the organizers report. These comparisons with the field
-are informal.
+tables, including the other truths the organizers report. We will add the comparison with
+the field here once the TREC 2026 proceedings are out.
 
 ## Pilot results
 
 Kendall against held-out human assessments, from TIRA, read 2026-10-19 after the organizers
 re-scored the pilots. Field figures cover every entry on that pilot's leaderboard (385, 206
-and 139 entries, many of them variants from one team). The full tables will be in our TREC
-notebook paper. These comparisons with the field are informal. None claims to beat another
+and 139 entries, many of them variants from one team). Our TREC notebook paper gives the full
+tables. These comparisons with the field are informal. None claims to beat another
 entry. Bold marks our best stable score in each row.
 
 | Pilot, truth measure | Corroborate | NuggetRecall (Qwen3-30B) | best NuggetRecall | field median | field best |
@@ -320,7 +319,10 @@ claim's weight, so a team's runs cannot raise the weight of the claims they are 
   weight.
 - When fewer than half the responses carry document text, unlike the test sets, `CITE`
   measures agreement with other teams rather than real support.
-- We tuned on the 2025 pilots, as the rules require, so the 2026 results may differ. The
-  pilots were re-scored after we chose.
-- TIRA's DRAGUN topics differ from the release. So we do not know whether its test-set
-  copies match the released files, which our data submissions used.
+- We tuned on the 2025 pilots, as the rules require. The pilots were re-scored after we
+  chose. On ragtime26 the test results did differ. NuggetRecall turned negative on the
+  official truth.
+- TIRA's DRAGUN topics differ from the release. On the test sets, our Corroborate run on the
+  released files and the organizers' `lead-racer` run on TIRA differ by at most 0.010
+  `tauap_b`. That fits the same responses, but Corroborate barely reacts to topic text. So
+  we still do not know whether TIRA's test topics match the released files.
